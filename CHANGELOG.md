@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — Correção de tramitação (2026-12-16)
+
+- Preserva os parâmetros nativos da URL do iframe do processo ao abrir o
+  formulário de tramitação, evitando o redirecionamento indevido para login.
+- Inclui teste de regressão para URLs com separadores escapados no HTML.
+
 ## 1.0.1 — Sessão reutilizada e leitura contextual (2026-10-08)
 
 - Reutiliza a sessão existente e o controle validado entre consultas, sem
