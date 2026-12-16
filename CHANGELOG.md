@@ -5,6 +5,7 @@
 - Preserva os parâmetros nativos da URL do iframe do processo ao abrir o
   formulário de tramitação, evitando o redirecionamento indevido para login.
 - Inclui teste de regressão para URLs com separadores escapados no HTML.
+- Atualiza a cadeia TLS suplementar para o intermediário público YE2 usado pelo SEI-RN, sem desabilitar a validação.
 
 ## 1.0.1 — Sessão reutilizada e leitura contextual (2026-10-08)
 

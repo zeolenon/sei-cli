@@ -4584,7 +4584,9 @@ def test_cli_version_reports_package_version() -> None:
     result = CliRunner().invoke(cli, ["--version"])
 
     assert result.exit_code == 0
-    assert "1.0.1" in result.output
+    from importlib.metadata import version
+
+    assert result.output.strip() == f"sei, version {version('sei-cli')}"
 
 
 def test_block_compatibility_command_delegates_to_signature_block_read(monkeypatch) -> None:
