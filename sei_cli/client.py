@@ -3516,17 +3516,13 @@ class SEIClient:
                 "Verifique se está na unidade correta."
             )
 
-        # Follow the procedimento_visualizar iframe to get action links
-        iframe_m = re.search(
-            r'<(?:i?frame)[^>]+src=["\']([^"\']*procedimento_visualizar[^"\']*)["\']',
-            outer_html, re.I,
-        )
-        if iframe_m:
-            iframe_url = iframe_m.group(1)
-            if not iframe_url.startswith("http"):
-                iframe_url = urljoin(self._sei_url(""), iframe_url)
-            ri = self._get(iframe_url)
-            return ri.text
+        # Use the parsed attribute: serializing the DOM escapes '&' as
+        # '&amp;', which would hide the unit and hash query parameters.
+        if page is not None:
+            for frame in page.find_all(["iframe", "frame"], src=True):
+                src = frame["src"]
+                if parse_qs(urlparse(src).query).get("acao") == ["procedimento_visualizar"]:
+                    return self._get(urljoin(self._sei_url(""), src)).text
 
         # No iframe found — page might already be the inner content
         return outer_html
